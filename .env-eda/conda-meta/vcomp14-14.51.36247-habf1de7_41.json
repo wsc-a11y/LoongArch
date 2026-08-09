@@ -1,0 +1,52 @@
+{
+  "name": "vcomp14",
+  "version": "14.51.36247",
+  "build": "habf1de7_41",
+  "build_number": 41,
+  "channel": "https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "vcomp14-14.51.36247-habf1de7_41.conda",
+  "md5": "350bb67a5c8e5f1c53347ac544ab6600",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/vcomp14-14.51.36247-habf1de7_41.conda",
+  "sha256": "731e043390c9457299484d39e427221fc868a9249540a498a5a4f6456c7744d1",
+  "depends": [
+    "ucrt >=10.0.20348.0"
+  ],
+  "constrains": [
+    "vs2015_runtime 14.51.36247.* *_41"
+  ],
+  "license": "LicenseRef-MicrosoftVisualCpp2015-2022Runtime",
+  "timestamp": 1785359349000,
+  "size": 155910,
+  "requested_spec": "None",
+  "package_tarball_full_path": "F:\\miniconda3\\pkgs\\vcomp14-14.51.36247-habf1de7_41.conda",
+  "extracted_package_dir": "F:\\miniconda3\\pkgs\\vcomp14-14.51.36247-habf1de7_41",
+  "files": [
+    "Library/bin/vcomp140.dll",
+    "vcomp140.dll"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/bin/vcomp140.dll",
+        "no_link": true,
+        "path_type": "hardlink",
+        "sha256": "95d4ce4a6802d1e18b5e0e1722cc30ea72ca7e033f83828f05c0b7b993fe7cbf",
+        "size_in_bytes": 212920,
+        "sha256_in_prefix": "95d4ce4a6802d1e18b5e0e1722cc30ea72ca7e033f83828f05c0b7b993fe7cbf"
+      },
+      {
+        "_path": "vcomp140.dll",
+        "path_type": "hardlink",
+        "sha256": "95d4ce4a6802d1e18b5e0e1722cc30ea72ca7e033f83828f05c0b7b993fe7cbf",
+        "size_in_bytes": 212920,
+        "sha256_in_prefix": "95d4ce4a6802d1e18b5e0e1722cc30ea72ca7e033f83828f05c0b7b993fe7cbf"
+      }
+    ]
+  },
+  "link": {
+    "source": "F:\\miniconda3\\pkgs\\vcomp14-14.51.36247-habf1de7_41",
+    "type": 1
+  }
+}

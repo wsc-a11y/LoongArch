@@ -1,0 +1,446 @@
+{
+  "name": "iverilog",
+  "version": "11.0",
+  "build": "h4cf7873_0",
+  "build_number": 0,
+  "channel": "https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "iverilog-11.0-h4cf7873_0.tar.bz2",
+  "md5": "695bd4262b9c83d409f2346af18518ea",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/iverilog-11.0-h4cf7873_0.tar.bz2",
+  "sha256": "bc6c718f7ad10dd7aab98178b37b50bd3ad1cb606d99c2bcc44ecdcebe7e5207",
+  "depends": [
+    "libzlib >=1.2.11,<2.0.0a0",
+    "m2w64-gcc-libs"
+  ],
+  "constrains": [],
+  "license": "GPL-2.0-only",
+  "timestamp": 1636233656000,
+  "size": 19508512,
+  "requested_spec": "iverilog",
+  "package_tarball_full_path": "F:\\miniconda3\\pkgs\\iverilog-11.0-h4cf7873_0.tar.bz2",
+  "extracted_package_dir": "F:\\miniconda3\\pkgs\\iverilog-11.0-h4cf7873_0",
+  "files": [
+    "Library/bin/iverilog-vpi.exe",
+    "Library/bin/iverilog.exe",
+    "Library/bin/vvp.exe",
+    "Library/include/iverilog/_pli_types.h",
+    "Library/include/iverilog/acc_user.h",
+    "Library/include/iverilog/ivl_target.h",
+    "Library/include/iverilog/sv_vpi_user.h",
+    "Library/include/iverilog/veriuser.h",
+    "Library/include/iverilog/vpi_user.h",
+    "Library/lib/ivl/blif-s.conf",
+    "Library/lib/ivl/blif.conf",
+    "Library/lib/ivl/blif.tgt",
+    "Library/lib/ivl/cadpli.vpl",
+    "Library/lib/ivl/include/constants.vams",
+    "Library/lib/ivl/include/disciplines.vams",
+    "Library/lib/ivl/ivl.exe",
+    "Library/lib/ivl/ivlpp.exe",
+    "Library/lib/ivl/null-s.conf",
+    "Library/lib/ivl/null.conf",
+    "Library/lib/ivl/null.tgt",
+    "Library/lib/ivl/pcb-s.conf",
+    "Library/lib/ivl/pcb.conf",
+    "Library/lib/ivl/pcb.tgt",
+    "Library/lib/ivl/sizer-s.conf",
+    "Library/lib/ivl/sizer.conf",
+    "Library/lib/ivl/sizer.tgt",
+    "Library/lib/ivl/stub-s.conf",
+    "Library/lib/ivl/stub.conf",
+    "Library/lib/ivl/stub.tgt",
+    "Library/lib/ivl/system.vpi",
+    "Library/lib/ivl/v2005_math.vpi",
+    "Library/lib/ivl/v2009.vpi",
+    "Library/lib/ivl/va_math.vpi",
+    "Library/lib/ivl/vhdl-s.conf",
+    "Library/lib/ivl/vhdl.conf",
+    "Library/lib/ivl/vhdl.tgt",
+    "Library/lib/ivl/vhdl_sys.vpi",
+    "Library/lib/ivl/vhdl_textio.vpi",
+    "Library/lib/ivl/vhdlpp.exe",
+    "Library/lib/ivl/vlog95-s.conf",
+    "Library/lib/ivl/vlog95.conf",
+    "Library/lib/ivl/vlog95.tgt",
+    "Library/lib/ivl/vpi_debug.vpi",
+    "Library/lib/ivl/vvp-s.conf",
+    "Library/lib/ivl/vvp.conf",
+    "Library/lib/ivl/vvp.tgt",
+    "Library/lib/libveriuser.a",
+    "Library/lib/libvpi.a",
+    "Library/share/man/man1/iverilog-vpi.1",
+    "Library/share/man/man1/iverilog.1",
+    "Library/share/man/man1/vvp.1"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/bin/iverilog-vpi.exe",
+        "path_type": "hardlink",
+        "sha256": "30b99f1cb296b8e5960b81b5fc5c0a6d6898808cd4f5325009a92bb51c15d561",
+        "size_in_bytes": 311234,
+        "sha256_in_prefix": "30b99f1cb296b8e5960b81b5fc5c0a6d6898808cd4f5325009a92bb51c15d561"
+      },
+      {
+        "_path": "Library/bin/iverilog.exe",
+        "path_type": "hardlink",
+        "sha256": "4e8ee25afb20e91d11159ae8dc2b75f0b38fa8ae02d70582363f01ad3bd2762b",
+        "size_in_bytes": 434751,
+        "sha256_in_prefix": "4e8ee25afb20e91d11159ae8dc2b75f0b38fa8ae02d70582363f01ad3bd2762b"
+      },
+      {
+        "_path": "Library/bin/vvp.exe",
+        "path_type": "hardlink",
+        "sha256": "7bd7a5f40e2f3f2460cc0fc324845387d6f33db47db929985d44b30007604f51",
+        "size_in_bytes": 10097744,
+        "sha256_in_prefix": "7bd7a5f40e2f3f2460cc0fc324845387d6f33db47db929985d44b30007604f51"
+      },
+      {
+        "_path": "Library/include/iverilog/_pli_types.h",
+        "path_type": "hardlink",
+        "sha256": "6c15cdc1f17bf4e79913d3fabeea20786cc7b7caefcf412899baee6438e53751",
+        "size_in_bytes": 2510,
+        "sha256_in_prefix": "6c15cdc1f17bf4e79913d3fabeea20786cc7b7caefcf412899baee6438e53751"
+      },
+      {
+        "_path": "Library/include/iverilog/acc_user.h",
+        "path_type": "hardlink",
+        "sha256": "75a2d6e0918ab3353ac2a2da8fad8b3eb94e5dcd38a390b276bd32f025491c37",
+        "size_in_bytes": 7658,
+        "sha256_in_prefix": "75a2d6e0918ab3353ac2a2da8fad8b3eb94e5dcd38a390b276bd32f025491c37"
+      },
+      {
+        "_path": "Library/include/iverilog/ivl_target.h",
+        "path_type": "hardlink",
+        "sha256": "3ba887784cfdbe00d2f82aad3a6ef6aae075b89fce0caac5cdddd55b6a53374b",
+        "size_in_bytes": 96014,
+        "sha256_in_prefix": "3ba887784cfdbe00d2f82aad3a6ef6aae075b89fce0caac5cdddd55b6a53374b"
+      },
+      {
+        "_path": "Library/include/iverilog/sv_vpi_user.h",
+        "path_type": "hardlink",
+        "sha256": "93e9ab571c7ce5d8d8eb99aad3ed9450244cca1ad8693814a5ab52169ccaf3bb",
+        "size_in_bytes": 2379,
+        "sha256_in_prefix": "93e9ab571c7ce5d8d8eb99aad3ed9450244cca1ad8693814a5ab52169ccaf3bb"
+      },
+      {
+        "_path": "Library/include/iverilog/veriuser.h",
+        "path_type": "hardlink",
+        "sha256": "fbee71d530b70f3a102d3115e19b516c8cb48639eb042413ae244d43790e13fb",
+        "size_in_bytes": 11724,
+        "sha256_in_prefix": "fbee71d530b70f3a102d3115e19b516c8cb48639eb042413ae244d43790e13fb"
+      },
+      {
+        "_path": "Library/include/iverilog/vpi_user.h",
+        "path_type": "hardlink",
+        "sha256": "9365a319491d22ba7ee2d38ab334afd37b6d09e2932545140c6bc8bd99daa250",
+        "size_in_bytes": 24883,
+        "sha256_in_prefix": "9365a319491d22ba7ee2d38ab334afd37b6d09e2932545140c6bc8bd99daa250"
+      },
+      {
+        "_path": "Library/lib/ivl/blif-s.conf",
+        "path_type": "hardlink",
+        "sha256": "3ce285013d51a0f632be229a513c17d4f8a314319c0e7d7fbbe53a2339580e1c",
+        "size_in_bytes": 96,
+        "sha256_in_prefix": "3ce285013d51a0f632be229a513c17d4f8a314319c0e7d7fbbe53a2339580e1c"
+      },
+      {
+        "_path": "Library/lib/ivl/blif.conf",
+        "path_type": "hardlink",
+        "sha256": "3ce285013d51a0f632be229a513c17d4f8a314319c0e7d7fbbe53a2339580e1c",
+        "size_in_bytes": 96,
+        "sha256_in_prefix": "3ce285013d51a0f632be229a513c17d4f8a314319c0e7d7fbbe53a2339580e1c"
+      },
+      {
+        "_path": "Library/lib/ivl/blif.tgt",
+        "path_type": "hardlink",
+        "sha256": "6dd571ef156722694d006fce036b7f933251f0847e2abe4d61a78a2f89ac972e",
+        "size_in_bytes": 690015,
+        "sha256_in_prefix": "6dd571ef156722694d006fce036b7f933251f0847e2abe4d61a78a2f89ac972e"
+      },
+      {
+        "_path": "Library/lib/ivl/cadpli.vpl",
+        "path_type": "hardlink",
+        "sha256": "c928503d7044b04b39ce54b7eb7e61d1fc59735398220828ec9c157887384e63",
+        "size_in_bytes": 528440,
+        "sha256_in_prefix": "c928503d7044b04b39ce54b7eb7e61d1fc59735398220828ec9c157887384e63"
+      },
+      {
+        "_path": "Library/lib/ivl/include/constants.vams",
+        "path_type": "hardlink",
+        "sha256": "48cb40767dd73f50a3288c0b8b5fc779a6462b4e27f565dd9aae31a53f4a6f09",
+        "size_in_bytes": 1377,
+        "sha256_in_prefix": "48cb40767dd73f50a3288c0b8b5fc779a6462b4e27f565dd9aae31a53f4a6f09"
+      },
+      {
+        "_path": "Library/lib/ivl/include/disciplines.vams",
+        "path_type": "hardlink",
+        "sha256": "6540e1f3f01b64eee3a26239c1bab6fe80db5b1fca30e336fe40189b52add231",
+        "size_in_bytes": 1125,
+        "sha256_in_prefix": "6540e1f3f01b64eee3a26239c1bab6fe80db5b1fca30e336fe40189b52add231"
+      },
+      {
+        "_path": "Library/lib/ivl/ivl.exe",
+        "path_type": "hardlink",
+        "sha256": "11bf14249c184751a8b40dc8c1dad2fd29e354e33268dfdd236dc08d82500613",
+        "size_in_bytes": 39832412,
+        "sha256_in_prefix": "11bf14249c184751a8b40dc8c1dad2fd29e354e33268dfdd236dc08d82500613"
+      },
+      {
+        "_path": "Library/lib/ivl/ivlpp.exe",
+        "path_type": "hardlink",
+        "sha256": "1f343c122ab1e07fd0c614ed441d368b781caff03297fe561986134262f129b1",
+        "size_in_bytes": 581821,
+        "sha256_in_prefix": "1f343c122ab1e07fd0c614ed441d368b781caff03297fe561986134262f129b1"
+      },
+      {
+        "_path": "Library/lib/ivl/null-s.conf",
+        "path_type": "hardlink",
+        "sha256": "8a4b79342b5d58fcd576238e928403c986bf623e5e9c63fc7e199f5c5bf57fae",
+        "size_in_bytes": 65,
+        "sha256_in_prefix": "8a4b79342b5d58fcd576238e928403c986bf623e5e9c63fc7e199f5c5bf57fae"
+      },
+      {
+        "_path": "Library/lib/ivl/null.conf",
+        "path_type": "hardlink",
+        "sha256": "313ef43d707cf69cabac9b02c1cee5223b7179007aa627c0963a567691751cd0",
+        "size_in_bytes": 18,
+        "sha256_in_prefix": "313ef43d707cf69cabac9b02c1cee5223b7179007aa627c0963a567691751cd0"
+      },
+      {
+        "_path": "Library/lib/ivl/null.tgt",
+        "path_type": "hardlink",
+        "sha256": "2dc364ad3730aa82dfecd51a97ff3c3e7772bb38b595ef3ec862aa3868dc7758",
+        "size_in_bytes": 110955,
+        "sha256_in_prefix": "2dc364ad3730aa82dfecd51a97ff3c3e7772bb38b595ef3ec862aa3868dc7758"
+      },
+      {
+        "_path": "Library/lib/ivl/pcb-s.conf",
+        "path_type": "hardlink",
+        "sha256": "2f184346cab431bfa26ef1bf0a906a8d78469aae495f93974896ec952dee3657",
+        "size_in_bytes": 95,
+        "sha256_in_prefix": "2f184346cab431bfa26ef1bf0a906a8d78469aae495f93974896ec952dee3657"
+      },
+      {
+        "_path": "Library/lib/ivl/pcb.conf",
+        "path_type": "hardlink",
+        "sha256": "5a84492e9e830658590cc28d5c39d8b137124ac2f6e5c111a838d91b99aa3cb9",
+        "size_in_bytes": 48,
+        "sha256_in_prefix": "5a84492e9e830658590cc28d5c39d8b137124ac2f6e5c111a838d91b99aa3cb9"
+      },
+      {
+        "_path": "Library/lib/ivl/pcb.tgt",
+        "path_type": "hardlink",
+        "sha256": "9062a0f3ddfd45f774139863be3bb3ea27c61f8f2587cd9d8983c83e9f9e15c7",
+        "size_in_bytes": 1445581,
+        "sha256_in_prefix": "9062a0f3ddfd45f774139863be3bb3ea27c61f8f2587cd9d8983c83e9f9e15c7"
+      },
+      {
+        "_path": "Library/lib/ivl/sizer-s.conf",
+        "path_type": "hardlink",
+        "sha256": "03a8f24468995e87b23840915b613abd339843a6ec6d0931b57ea56720ff415d",
+        "size_in_bytes": 97,
+        "sha256_in_prefix": "03a8f24468995e87b23840915b613abd339843a6ec6d0931b57ea56720ff415d"
+      },
+      {
+        "_path": "Library/lib/ivl/sizer.conf",
+        "path_type": "hardlink",
+        "sha256": "03a8f24468995e87b23840915b613abd339843a6ec6d0931b57ea56720ff415d",
+        "size_in_bytes": 97,
+        "sha256_in_prefix": "03a8f24468995e87b23840915b613abd339843a6ec6d0931b57ea56720ff415d"
+      },
+      {
+        "_path": "Library/lib/ivl/sizer.tgt",
+        "path_type": "hardlink",
+        "sha256": "223ee5f7ae5d280201850a5c6fa3db478abf94c6b35a53b7c673bf7aefe1b605",
+        "size_in_bytes": 623528,
+        "sha256_in_prefix": "223ee5f7ae5d280201850a5c6fa3db478abf94c6b35a53b7c673bf7aefe1b605"
+      },
+      {
+        "_path": "Library/lib/ivl/stub-s.conf",
+        "path_type": "hardlink",
+        "sha256": "ca77cff51d74ad77e33efd589c82fb410823ad88a5933a5e4aca86251250b302",
+        "size_in_bytes": 96,
+        "sha256_in_prefix": "ca77cff51d74ad77e33efd589c82fb410823ad88a5933a5e4aca86251250b302"
+      },
+      {
+        "_path": "Library/lib/ivl/stub.conf",
+        "path_type": "hardlink",
+        "sha256": "03c9241decbe4502f087790fe7eaf6568fb7992788fbf56be0f69737a98c67fb",
+        "size_in_bytes": 49,
+        "sha256_in_prefix": "03c9241decbe4502f087790fe7eaf6568fb7992788fbf56be0f69737a98c67fb"
+      },
+      {
+        "_path": "Library/lib/ivl/stub.tgt",
+        "path_type": "hardlink",
+        "sha256": "1f1454c5f5811255411521973ffb0f782a2249aa6ddaa631ff3db0313b7b59e6",
+        "size_in_bytes": 484758,
+        "sha256_in_prefix": "1f1454c5f5811255411521973ffb0f782a2249aa6ddaa631ff3db0313b7b59e6"
+      },
+      {
+        "_path": "Library/lib/ivl/system.vpi",
+        "path_type": "hardlink",
+        "sha256": "bef2402aa175255abfae3333c959309e939b0a200b4dd9b19c7314ceb392f136",
+        "size_in_bytes": 2339803,
+        "sha256_in_prefix": "bef2402aa175255abfae3333c959309e939b0a200b4dd9b19c7314ceb392f136"
+      },
+      {
+        "_path": "Library/lib/ivl/v2005_math.vpi",
+        "path_type": "hardlink",
+        "sha256": "ddcc81a351027b12f05cea7269160b5b872734393b426527e889e39d58b6bbc3",
+        "size_in_bytes": 374308,
+        "sha256_in_prefix": "ddcc81a351027b12f05cea7269160b5b872734393b426527e889e39d58b6bbc3"
+      },
+      {
+        "_path": "Library/lib/ivl/v2009.vpi",
+        "path_type": "hardlink",
+        "sha256": "1e0f324bd806ace7bd32ee3ca1de642825ade159e456524520725c4c73166657",
+        "size_in_bytes": 369321,
+        "sha256_in_prefix": "1e0f324bd806ace7bd32ee3ca1de642825ade159e456524520725c4c73166657"
+      },
+      {
+        "_path": "Library/lib/ivl/va_math.vpi",
+        "path_type": "hardlink",
+        "sha256": "01bbd8845bbc7a69f28e7b18628270c779adf154b0198a6cd571bf6af2357a5e",
+        "size_in_bytes": 301936,
+        "sha256_in_prefix": "01bbd8845bbc7a69f28e7b18628270c779adf154b0198a6cd571bf6af2357a5e"
+      },
+      {
+        "_path": "Library/lib/ivl/vhdl-s.conf",
+        "path_type": "hardlink",
+        "sha256": "d9b3d7de12e25e14c86738110f4e2baf3711f60a161e34ad329104f13ccabc5d",
+        "size_in_bytes": 103,
+        "sha256_in_prefix": "d9b3d7de12e25e14c86738110f4e2baf3711f60a161e34ad329104f13ccabc5d"
+      },
+      {
+        "_path": "Library/lib/ivl/vhdl.conf",
+        "path_type": "hardlink",
+        "sha256": "7f8563bd0a386bedf111f5f23ce827b8efd6749cb3b104cf236358324ccd840a",
+        "size_in_bytes": 86,
+        "sha256_in_prefix": "7f8563bd0a386bedf111f5f23ce827b8efd6749cb3b104cf236358324ccd840a"
+      },
+      {
+        "_path": "Library/lib/ivl/vhdl.tgt",
+        "path_type": "hardlink",
+        "sha256": "f143a737accff7b5f434f67f9ef86b466cf6c63eba1d9c9307b07bfdfc77d40f",
+        "size_in_bytes": 3851421,
+        "sha256_in_prefix": "f143a737accff7b5f434f67f9ef86b466cf6c63eba1d9c9307b07bfdfc77d40f"
+      },
+      {
+        "_path": "Library/lib/ivl/vhdl_sys.vpi",
+        "path_type": "hardlink",
+        "sha256": "ab3eafdea18bf2d9b2e71817eaf94d281e3eab211e27db488aff7bca1482c2a2",
+        "size_in_bytes": 322791,
+        "sha256_in_prefix": "ab3eafdea18bf2d9b2e71817eaf94d281e3eab211e27db488aff7bca1482c2a2"
+      },
+      {
+        "_path": "Library/lib/ivl/vhdl_textio.vpi",
+        "path_type": "hardlink",
+        "sha256": "8c1815600cff580989af47818daced37f061239956a569967a014cfd8a0baeb2",
+        "size_in_bytes": 509072,
+        "sha256_in_prefix": "8c1815600cff580989af47818daced37f061239956a569967a014cfd8a0baeb2"
+      },
+      {
+        "_path": "Library/lib/ivl/vhdlpp.exe",
+        "path_type": "hardlink",
+        "sha256": "2bdd190aa9f71450c75c9c2876a3a54b6abdb775bff89a5d17d49a07a38e2048",
+        "size_in_bytes": 11627696,
+        "sha256_in_prefix": "2bdd190aa9f71450c75c9c2876a3a54b6abdb775bff89a5d17d49a07a38e2048"
+      },
+      {
+        "_path": "Library/lib/ivl/vlog95-s.conf",
+        "path_type": "hardlink",
+        "sha256": "f4f09237dc90f1e4e58658b2bb14bb446e93619c911b8ead10cc0240f64cad51",
+        "size_in_bytes": 141,
+        "sha256_in_prefix": "f4f09237dc90f1e4e58658b2bb14bb446e93619c911b8ead10cc0240f64cad51"
+      },
+      {
+        "_path": "Library/lib/ivl/vlog95.conf",
+        "path_type": "hardlink",
+        "sha256": "47d4a923819bdf601c5fa62065b6787f81d2ea64cb0e6b33c33c4e9001d356c0",
+        "size_in_bytes": 57,
+        "sha256_in_prefix": "47d4a923819bdf601c5fa62065b6787f81d2ea64cb0e6b33c33c4e9001d356c0"
+      },
+      {
+        "_path": "Library/lib/ivl/vlog95.tgt",
+        "path_type": "hardlink",
+        "sha256": "c355d3cef4b1d4b80ef269a75a5c195e1a239bc8924c2ed56825622ebcfd8dd9",
+        "size_in_bytes": 777793,
+        "sha256_in_prefix": "c355d3cef4b1d4b80ef269a75a5c195e1a239bc8924c2ed56825622ebcfd8dd9"
+      },
+      {
+        "_path": "Library/lib/ivl/vpi_debug.vpi",
+        "path_type": "hardlink",
+        "sha256": "9dcd11be1bc7d9e79a752bc7f4d7e186c37c30bf28d2a6123d3d4b1c15643a3a",
+        "size_in_bytes": 147803,
+        "sha256_in_prefix": "9dcd11be1bc7d9e79a752bc7f4d7e186c37c30bf28d2a6123d3d4b1c15643a3a"
+      },
+      {
+        "_path": "Library/lib/ivl/vvp-s.conf",
+        "prefix_placeholder": "D:\\bld\\iverilog_1636232970481\\_h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "901750878b42d8a9937c5b0018661514764506e9a08f0ac600e4d88ba14e2b9f",
+        "size_in_bytes": 168,
+        "sha256_in_prefix": "69224c5fdbb080dabc1716f13607bcaa47990414bedf9b59929f77c1deaa3f1a"
+      },
+      {
+        "_path": "Library/lib/ivl/vvp.conf",
+        "prefix_placeholder": "D:\\bld\\iverilog_1636232970481\\_h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "3298eda5e2349ae0c002b6673c4627d6639bdccc8093b93c19ac972e7643b45a",
+        "size_in_bytes": 121,
+        "sha256_in_prefix": "bbd8527e587969f346e94207eb13aef3261494acbbc9560c19c49f8e6229f20e"
+      },
+      {
+        "_path": "Library/lib/ivl/vvp.tgt",
+        "path_type": "hardlink",
+        "sha256": "ba34a7f361b952dd68c9f4d4e8c411b7dfb88ba0fb9d209d66fb25a48f646759",
+        "size_in_bytes": 937946,
+        "sha256_in_prefix": "ba34a7f361b952dd68c9f4d4e8c411b7dfb88ba0fb9d209d66fb25a48f646759"
+      },
+      {
+        "_path": "Library/lib/libveriuser.a",
+        "path_type": "hardlink",
+        "sha256": "61ef73ba0b535d5e4d0fe60dc2407c462a3eb1cecb5f2d7eb799d5217fbc859f",
+        "size_in_bytes": 249834,
+        "sha256_in_prefix": "61ef73ba0b535d5e4d0fe60dc2407c462a3eb1cecb5f2d7eb799d5217fbc859f"
+      },
+      {
+        "_path": "Library/lib/libvpi.a",
+        "path_type": "hardlink",
+        "sha256": "d91c437b2ea75cd760681292cf20a5e087c16c09791dd13eab5d079b5922c032",
+        "size_in_bytes": 38002,
+        "sha256_in_prefix": "d91c437b2ea75cd760681292cf20a5e087c16c09791dd13eab5d079b5922c032"
+      },
+      {
+        "_path": "Library/share/man/man1/iverilog-vpi.1",
+        "path_type": "hardlink",
+        "sha256": "da29451b9bc42e47de44a203a605f18fec5366f7ed360e436162c9ca875c9940",
+        "size_in_bytes": 3705,
+        "sha256_in_prefix": "da29451b9bc42e47de44a203a605f18fec5366f7ed360e436162c9ca875c9940"
+      },
+      {
+        "_path": "Library/share/man/man1/iverilog.1",
+        "path_type": "hardlink",
+        "sha256": "d4e4ae70cb6579374f6d42aabac558e1db06f8b9b309dc75c6650842374dc687",
+        "size_in_bytes": 26675,
+        "sha256_in_prefix": "d4e4ae70cb6579374f6d42aabac558e1db06f8b9b309dc75c6650842374dc687"
+      },
+      {
+        "_path": "Library/share/man/man1/vvp.1",
+        "path_type": "hardlink",
+        "sha256": "c214021b99d3bb0faa03eead6911b7f552872144230dc87f135ddd60cd423c2a",
+        "size_in_bytes": 7751,
+        "sha256_in_prefix": "c214021b99d3bb0faa03eead6911b7f552872144230dc87f135ddd60cd423c2a"
+      }
+    ]
+  },
+  "link": {
+    "source": "F:\\miniconda3\\pkgs\\iverilog-11.0-h4cf7873_0",
+    "type": 1
+  }
+}

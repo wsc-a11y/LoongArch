@@ -1,0 +1,256 @@
+0x0000: 02819004    addi.w  a0, zero, 100          # a0 = 100
+0x0004: 02801C05    addi.w  a1, zero, 7            # a1 = 7
+0x0008: 02BFEC06    addi.w  a2, zero, -5           # a2 = -5   (0xFFFFFFFB)
+0x000C: 02BFFC07    addi.w  a3, zero, -1           # a3 = -1   (0xFFFFFFFF)
+0x0010: 142468A8    lu12i.w a4, 0x12345            # a4 = 0x12345000
+0x0014: 0399E108    ori     a4, a4, 0x678          # a4 = 0x12345678
+0x0018: 14000149    lu12i.w a5, 0xA                # a5 = 0x0000A000
+0x001C: 03AF3529    ori     a5, a5, 0xBCD          # a5 = 0x0000ABCD
+0x0020: 02840016    addi.w  fp, zero, 0x100        # fp = 0x100 (访存暂存区)
+0x0024: 0280001E    addi.w  s7, zero, 0            # s7 = 0     (results 指针)
+0x0028: 0010148C    add.w   t0, a0, a1             # 100+7=107
+0x002C: 0281AC0D    addi.w  t1, zero, 107
+0x0030: 5C03C18D    bne     t0, t1, fail
+0x0034: 298003CC    st.w    t0, s7, 0
+0x0038: 028013DE    addi.w  s7, s7, 4
+0x003C: 0011148C    sub.w   t0, a0, a1             # 100-7=93
+0x0040: 0281740D    addi.w  t1, zero, 93
+0x0044: 5C03AD8D    bne     t0, t1, fail
+0x0048: 298003CC    st.w    t0, s7, 0
+0x004C: 028013DE    addi.w  s7, s7, 4
+0x0050: 001214CC    slt     t0, a2, a1             # (-5<7)=1
+0x0054: 0280040D    addi.w  t1, zero, 1
+0x0058: 5C03998D    bne     t0, t1, fail
+0x005C: 298003CC    st.w    t0, s7, 0
+0x0060: 028013DE    addi.w  s7, s7, 4
+0x0064: 001290AC    sltu    t0, a1, a0             # (7<100)=1
+0x0068: 0280040D    addi.w  t1, zero, 1
+0x006C: 5C03858D    bne     t0, t1, fail
+0x0070: 298003CC    st.w    t0, s7, 0
+0x0074: 028013DE    addi.w  s7, s7, 4
+0x0078: 001410AC    nor     t0, a1, a0             # ~(7|100)=~0x67=0xFFFFFF98
+0x007C: 15FFFFED    lu12i.w t1, 0xFFFFF
+0x0080: 03BE61AD    ori     t1, t1, 0xF98
+0x0084: 5C036D8D    bne     t0, t1, fail
+0x0088: 298003CC    st.w    t0, s7, 0
+0x008C: 028013DE    addi.w  s7, s7, 4
+0x0090: 001490AC    and     t0, a1, a0             # 7&100=4
+0x0094: 0280100D    addi.w  t1, zero, 4
+0x0098: 5C03598D    bne     t0, t1, fail
+0x009C: 298003CC    st.w    t0, s7, 0
+0x00A0: 028013DE    addi.w  s7, s7, 4
+0x00A4: 001510AC    or      t0, a1, a0             # 7|100=103
+0x00A8: 02819C0D    addi.w  t1, zero, 103
+0x00AC: 5C03458D    bne     t0, t1, fail
+0x00B0: 298003CC    st.w    t0, s7, 0
+0x00B4: 028013DE    addi.w  s7, s7, 4
+0x00B8: 001590AC    xor     t0, a1, a0             # 7^100=99
+0x00BC: 02818C0D    addi.w  t1, zero, 99
+0x00C0: 5C03318D    bne     t0, t1, fail
+0x00C4: 298003CC    st.w    t0, s7, 0
+0x00C8: 028013DE    addi.w  s7, s7, 4
+0x00CC: 001710AC    sll.w   t0, a1, a0             # 7<<(100&31=4)=112
+0x00D0: 0281C00D    addi.w  t1, zero, 112
+0x00D4: 5C031D8D    bne     t0, t1, fail
+0x00D8: 298003CC    st.w    t0, s7, 0
+0x00DC: 028013DE    addi.w  s7, s7, 4
+0x00E0: 001794EC    srl.w   t0, a3, a1             # 0xFFFFFFFF>>7=0x01FFFFFF
+0x00E4: 1403FFED    lu12i.w t1, 0x1FFF
+0x00E8: 03BFFDAD    ori     t1, t1, 0xFFF
+0x00EC: 5C03058D    bne     t0, t1, fail
+0x00F0: 298003CC    st.w    t0, s7, 0
+0x00F4: 028013DE    addi.w  s7, s7, 4
+0x00F8: 001814EC    sra.w   t0, a3, a1             # (-1)>>7 = -1
+0x00FC: 02BFFC0D    addi.w  t1, zero, -1
+0x0100: 5C02F18D    bne     t0, t1, fail
+0x0104: 298003CC    st.w    t0, s7, 0
+0x0108: 028013DE    addi.w  s7, s7, 4
+0x010C: 15000018    lu12i.w s1, 0x80000            # s1 = 0x80000000
+0x0110: 02800819    addi.w  s2, zero, 2            # s2 = 2
+0x0114: 02BF741C    addi.w  s5, zero, -35          # s5 = -35
+0x0118: 001C18AC    mul.w   t0, a1, a2             # 7*(-5) = -35
+0x011C: 02BF740D    addi.w  t1, zero, -35
+0x0120: 5C02D18D    bne     t0, t1, fail
+0x0124: 298003CC    st.w    t0, s7, 0
+0x0128: 028013DE    addi.w  s7, s7, 4
+0x012C: 001CE70C    mulh.w  t0, s1, s2             # high((-2^31)*2)=high(-2^32)=0xFFFFFFFF
+0x0130: 02BFFC0D    addi.w  t1, zero, -1
+0x0134: 5C02BD8D    bne     t0, t1, fail
+0x0138: 298003CC    st.w    t0, s7, 0
+0x013C: 028013DE    addi.w  s7, s7, 4
+0x0140: 001D670C    mulh.wu t0, s1, s2             # high(0x80000000*2)=high(0x100000000)=1
+0x0144: 0280040D    addi.w  t1, zero, 1
+0x0148: 5C02A98D    bne     t0, t1, fail
+0x014C: 298003CC    st.w    t0, s7, 0
+0x0150: 028013DE    addi.w  s7, s7, 4
+0x0154: 0020148C    div.w   t0, a0, a1             # 100/7 = 14
+0x0158: 0280380D    addi.w  t1, zero, 14
+0x015C: 5C02958D    bne     t0, t1, fail
+0x0160: 298003CC    st.w    t0, s7, 0
+0x0164: 028013DE    addi.w  s7, s7, 4
+0x0168: 0020948C    mod.w   t0, a0, a1             # 100%7 = 2
+0x016C: 0280080D    addi.w  t1, zero, 2
+0x0170: 5C02818D    bne     t0, t1, fail
+0x0174: 298003CC    st.w    t0, s7, 0
+0x0178: 028013DE    addi.w  s7, s7, 4
+0x017C: 0020178C    div.w   t0, s5, a1             # -35/7 = -5  (有符号向零)
+0x0180: 02BFEC0D    addi.w  t1, zero, -5
+0x0184: 5C026D8D    bne     t0, t1, fail
+0x0188: 298003CC    st.w    t0, s7, 0
+0x018C: 028013DE    addi.w  s7, s7, 4
+0x0190: 0021148C    div.wu  t0, a0, a1             # 100/7 = 14 (无符号)
+0x0194: 0280380D    addi.w  t1, zero, 14
+0x0198: 5C02598D    bne     t0, t1, fail
+0x019C: 298003CC    st.w    t0, s7, 0
+0x01A0: 028013DE    addi.w  s7, s7, 4
+0x01A4: 0021948C    mod.wu  t0, a0, a1             # 100%7 = 2 (无符号)
+0x01A8: 0280080D    addi.w  t1, zero, 2
+0x01AC: 5C02458D    bne     t0, t1, fail
+0x01B0: 298003CC    st.w    t0, s7, 0
+0x01B4: 028013DE    addi.w  s7, s7, 4
+0x01B8: 004090AC    slli.w  t0, a1, 4              # 7<<4 = 112
+0x01BC: 0281C00D    addi.w  t1, zero, 112
+0x01C0: 5C02318D    bne     t0, t1, fail
+0x01C4: 298003CC    st.w    t0, s7, 0
+0x01C8: 028013DE    addi.w  s7, s7, 4
+0x01CC: 0044A0EC    srli.w  t0, a3, 8             # 0xFFFFFFFF>>8 = 0x00FFFFFF
+0x01D0: 1401FFED    lu12i.w t1, 0xFFF
+0x01D4: 03BFFDAD    ori     t1, t1, 0xFFF
+0x01D8: 5C02198D    bne     t0, t1, fail
+0x01DC: 298003CC    st.w    t0, s7, 0
+0x01E0: 028013DE    addi.w  s7, s7, 4
+0x01E4: 0048A0EC    srai.w  t0, a3, 8             # (-1)>>8 = -1
+0x01E8: 02BFFC0D    addi.w  t1, zero, -1
+0x01EC: 5C02058D    bne     t0, t1, fail
+0x01F0: 298003CC    st.w    t0, s7, 0
+0x01F4: 028013DE    addi.w  s7, s7, 4
+0x01F8: 02BF388C    addi.w  t0, a0, -50            # 100-50 = 50
+0x01FC: 0280C80D    addi.w  t1, zero, 50
+0x0200: 5C01F18D    bne     t0, t1, fail
+0x0204: 298003CC    st.w    t0, s7, 0
+0x0208: 028013DE    addi.w  s7, s7, 4
+0x020C: 020000CC    slti    t0, a2, 0             # (-5<0)=1
+0x0210: 0280040D    addi.w  t1, zero, 1
+0x0214: 5C01DD8D    bne     t0, t1, fail
+0x0218: 298003CC    st.w    t0, s7, 0
+0x021C: 028013DE    addi.w  s7, s7, 4
+0x0220: 024190AC    sltui   t0, a1, 100           # (7<100)=1
+0x0224: 0280040D    addi.w  t1, zero, 1
+0x0228: 5C01C98D    bne     t0, t1, fail
+0x022C: 298003CC    st.w    t0, s7, 0
+0x0230: 028013DE    addi.w  s7, s7, 4
+0x0234: 0343FD0C    andi    t0, a4, 0xFF          # 0x12345678 & 0xFF = 0x78
+0x0238: 0281E00D    addi.w  t1, zero, 0x78
+0x023C: 5C01B58D    bne     t0, t1, fail
+0x0240: 298003CC    st.w    t0, s7, 0
+0x0244: 028013DE    addi.w  s7, s7, 4
+0x0248: 03AAF00C    ori     t0, zero, 0xABC       # 0xABC
+0x024C: 03AAF00D    ori     t1, zero, 0xABC       # 期望同为 0xABC (0xABC 超出 addi.w 12位有符号范围)
+0x0250: 5C01A18D    bne     t0, t1, fail
+0x0254: 298003CC    st.w    t0, s7, 0
+0x0258: 028013DE    addi.w  s7, s7, 4
+0x025C: 03C3FCAC    xori    t0, a1, 0xFF          # 7 ^ 0xFF = 0xF8
+0x0260: 0283E00D    addi.w  t1, zero, 0xF8
+0x0264: 5C018D8D    bne     t0, t1, fail
+0x0268: 298003CC    st.w    t0, s7, 0
+0x026C: 028013DE    addi.w  s7, s7, 4
+0x0270: 142468AC    lu12i.w t0, 0x12345           # 0x12345000
+0x0274: 142468AD    lu12i.w t1, 0x12345
+0x0278: 5C01798D    bne     t0, t1, fail
+0x027C: 298003CC    st.w    t0, s7, 0
+0x0280: 028013DE    addi.w  s7, s7, 4
+0x0284: 1C00000E    pcaddu12i t2, 0               # t2 = PC_a
+0x0288: 1C00000F    pcaddu12i t3, 0               # t3 = PC_a + 4
+0x028C: 001139EC    sub.w   t0, t3, t2            # 差应为 4
+0x0290: 0280100D    addi.w  t1, zero, 4
+0x0294: 5C015D8D    bne     t0, t1, fail
+0x0298: 298003CC    st.w    t0, s7, 0
+0x029C: 028013DE    addi.w  s7, s7, 4
+0x02A0: 298002C8    st.w    a4, fp, 0             # mem[0x100] = 0x12345678
+0x02A4: 288002CC    ld.w    t0, fp, 0            # 读回
+0x02A8: 5C014988    bne     t0, a4, fail          # load-use: 立即使用 t0
+0x02AC: 298003CC    st.w    t0, s7, 0
+0x02B0: 028013DE    addi.w  s7, s7, 4
+0x02B4: 280002CC    ld.b    t0, fp, 0            # 字节0 = 0x78 (符号扩展仍 0x78)
+0x02B8: 0281E00D    addi.w  t1, zero, 0x78
+0x02BC: 5C01358D    bne     t0, t1, fail
+0x02C0: 298003CC    st.w    t0, s7, 0
+0x02C4: 028013DE    addi.w  s7, s7, 4
+0x02C8: 2A000ECC    ld.bu   t0, fp, 3            # 字节3 = 0x12
+0x02CC: 0280480D    addi.w  t1, zero, 0x12
+0x02D0: 5C01218D    bne     t0, t1, fail
+0x02D4: 298003CC    st.w    t0, s7, 0
+0x02D8: 028013DE    addi.w  s7, s7, 4
+0x02DC: 02820010    addi.w  t4, zero, 0x80        # 待存字节 0x80
+0x02E0: 290012D0    st.b    t4, fp, 4            # mem[0x104] = 0x80
+0x02E4: 280012CC    ld.b    t0, fp, 4            # 符号扩展 -> 0xFFFFFF80
+0x02E8: 15FFFFED    lu12i.w t1, 0xFFFFF
+0x02EC: 03BE01AD    ori     t1, t1, 0xF80
+0x02F0: 5C01018D    bne     t0, t1, fail
+0x02F4: 298003CC    st.w    t0, s7, 0
+0x02F8: 028013DE    addi.w  s7, s7, 4
+0x02FC: 2A0012CC    ld.bu   t0, fp, 4            # 零扩展 -> 0x80
+0x0300: 0282000D    addi.w  t1, zero, 0x80
+0x0304: 5C00ED8D    bne     t0, t1, fail
+0x0308: 298003CC    st.w    t0, s7, 0
+0x030C: 028013DE    addi.w  s7, s7, 4
+0x0310: 14000111    lu12i.w t5, 0x8              # 构造 0x8ABC: 0x8000
+0x0314: 03AAF231    ori     t5, t5, 0xABC        # t5 = 0x8ABC
+0x0318: 29401AD1    st.h    t5, fp, 6           # mem[0x106..7] = 0x8ABC
+0x031C: 28401ACC    ld.h    t0, fp, 6           # 符号扩展 -> 0xFFFF8ABC
+0x0320: 15FFFF0D    lu12i.w t1, 0xFFFF8
+0x0324: 03AAF1AD    ori     t1, t1, 0xABC
+0x0328: 5C00C98D    bne     t0, t1, fail
+0x032C: 298003CC    st.w    t0, s7, 0
+0x0330: 028013DE    addi.w  s7, s7, 4
+0x0334: 2A401ACC    ld.hu   t0, fp, 6           # 零扩展 -> 0x00008ABC
+0x0338: 1400010D    lu12i.w t1, 0x8
+0x033C: 03AAF1AD    ori     t1, t1, 0xABC
+0x0340: 5C00B18D    bne     t0, t1, fail
+0x0344: 298003CC    st.w    t0, s7, 0
+0x0348: 028013DE    addi.w  s7, s7, 4
+0x034C: 0280141A    addi.w  s3, zero, 5
+0x0350: 0280141B    addi.w  s4, zero, 5
+0x0354: 58000B5B    beq     s3, s4, beq_ok        # 5==5 应跳
+0x0358: 50009800    b       fail
+0x035C: 0280181B    addi.w  s4, zero, 6
+0x0360: 5C000B5B    bne     s3, s4, bne_ok        # 5!=6 应跳
+0x0364: 50008C00    b       fail
+0x0368: 02BFFC1A    addi.w  s3, zero, -1
+0x036C: 0280041B    addi.w  s4, zero, 1
+0x0370: 60000B5B    blt     s3, s4, blt_ok        # -1<1 应跳
+0x0374: 50007C00    b       fail
+0x0378: 0280141A    addi.w  s3, zero, 5
+0x037C: 0280141B    addi.w  s4, zero, 5
+0x0380: 64000B5B    bge     s3, s4, bge_ok        # 5>=5 应跳
+0x0384: 50006C00    b       fail
+0x0388: 0280041A    addi.w  s3, zero, 1
+0x038C: 02BFFC1B    addi.w  s4, zero, -1          # s4 = 0xFFFFFFFF (无符号最大)
+0x0390: 68000B5B    bltu    s3, s4, bltu_ok       # 1 < 0xFFFFFFFF 应跳
+0x0394: 50005C00    b       fail
+0x0398: 6C000B7A    bgeu    s4, s3, bgeu_ok       # 0xFFFFFFFF >= 1 应跳
+0x039C: 50005400    b       fail
+0x03A0: 5800535B    beq     s3, s4, fail          # 1 == -1 ? 否，不跳
+0x03A4: 5C004F5A    bne     s3, s3, fail          # 1 != 1 ? 否，不跳
+0x03A8: 64000B5B    bge     s3, s4, ntk1          # 有符号 1 >= -1 ? 是，应跳过下一句
+0x03AC: 50004400    b       fail
+0x03B0: 6800437A    bltu    s4, s3, fail          # 无符号 0xFFFFFFFF < 1 ? 否，不跳
+0x03B4: 02802804    addi.w  a0, zero, 10
+0x03B8: 02805005    addi.w  a1, zero, 20
+0x03BC: 54001800    bl      func                  # 调用，ra=返回地址
+0x03C0: 0280780D    addi.w  t1, zero, 30          # <- 返回落点
+0x03C4: 5C002D8D    bne     t0, t1, fail          # func 结果应为 30
+0x03C8: 298003CC    st.w    t0, s7, 0
+0x03CC: 028013DE    addi.w  s7, s7, 4
+0x03D0: 50000C00    b       pass                  # 无条件跳到 pass
+0x03D4: 0010148C    add.w   t0, a0, a1            # 10+20=30
+0x03D8: 4C000020    jirl    zero, ra, 0           # 返回 (pc = ra)
+0x03DC: 14A082AC    lu12i.w t0, 0x50415          # 0x50415000
+0x03E0: 038D4D8C    ori     t0, t0, 0x353         # t0 = 0x50415353 = "PASS"
+0x03E4: 2987C2CC    st.w    t0, fp, 0x1F0         # mem[0x2F0]  (演示区, 备用)
+0x03E8: 2983F00C    st.w    t0, zero, 0xFC        # mem[0xFC] = PASS  (被 watch 监视)
+0x03EC: 50000000    b       end                   # 自旋停机
+0x03F0: 15BD5B6C    lu12i.w t0, 0xDEADB
+0x03F4: 03BBBD8C    ori     t0, t0, 0xEEF         # 0xDEADBEEF
+0x03F8: 2983F00C    st.w    t0, zero, 0xFC        # mem[0xFC] = 0xDEADBEEF
+0x03FC: 50000000    b       fail_loop             # 自旋停机
