@@ -22,6 +22,9 @@ assembler.py — 极简 LoongArch LA32R 汇编器（两趟）
   分支  :  beq    rj, rd, label       (比较 rj 与 rd)
   jirl  :  jirl   rd, rj, offs/label
   b/bl  :  b      label
+  CSR   :  csrrd  rd, csr_num / csrwr rd, csr_num / csrxchg rd, rj, csr_num
+           (csr_num 支持数字或 CSR 名称, 如 tcfg/estat/save0, 见 isa_defs.CSR_NAMES)
+  ertn  :  ertn   (无操作数)
 """
 
 import sys
@@ -162,6 +165,18 @@ def assemble_one(pc, mnem, rest, labels):
         if isinstance(v, tuple):
             raise AsmError("未定义标签: %s" % v[1])
         f["offs"] = (v - pc) if _looks_like_label(ops[0]) else v
+    elif fmt == "CSRRD":
+        # csrrd rd, csr_num / csrwr rd, csr_num
+        f["rd"] = R(0)
+        f["csr_num"] = I.csr_num(ops[1])
+    elif fmt == "CSRX":
+        # csrxchg rd, rj, csr_num
+        f["rd"], f["rj"] = R(0), R(1)
+        f["csr_num"] = I.csr_num(ops[2])
+    elif fmt == "ERTN":
+        if ops:
+            raise AsmError("ertn 无操作数")
+        f = {}
     else:
         raise AsmError("内部错误 fmt=%s" % fmt)
 

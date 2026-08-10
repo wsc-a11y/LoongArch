@@ -18,7 +18,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-PYTHON="${PYTHON:-python}"
+# PYTHON 默认用 landmark 环境（项目约定，禁止系统 python/base 环境）；可用环境变量覆盖
+PYTHON="${PYTHON:-D:/miniconda/envs/landmark/python.exe}"
 IVERILOG="${IVERILOG:-iverilog}"
 VVP="${VVP:-vvp}"
 
@@ -29,7 +30,7 @@ if [ "$IVERILOG" = "iverilog" ] && [ -x "./.env-eda/Library/bin/iverilog" ]; the
 fi
 
 RTL_SRCS="rtl/regfile.v rtl/alu.v rtl/multiplier.v rtl/divider.v rtl/mul_div_unit.v \
-          rtl/decoder.v rtl/forwarding.v rtl/hazard.v rtl/cpu_core.v"
+          rtl/decoder.v rtl/forwarding.v rtl/hazard.v rtl/cpu_core.v rtl/csr.v"
 SIM_SRCS="sim/mem_sim.v sim/tb_cpu.v"
 
 echo "==> [1/4] 汇编 test/test.S"

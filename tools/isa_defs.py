@@ -49,6 +49,9 @@ def reg_num(tok):
 #   2RI16  : rj[9:5], rd[4:0], offs16[25:10] (分支比较 rj?rd) op=[31:26]
 #   JIRL   : rd[4:0], rj[9:5], offs16[25:10]                 op=[31:26]
 #   I26    : offs26 (拆分 [9:0]=hi10, [25:10]=lo16)          op=[31:26]
+#   CSRRD  : rd[4:0], csr_num[23:10]                         op=[31:24]; csrwr 同格式
+#   CSRX   : rd[4:0], rj[9:5], csr_num[23:10]                op=[31:24]
+#   ERTN   : 无操作数, 固定值 0x064A_0000                     op=[31:24]
 
 INSTRUCTIONS = {
     # ---- 3R 算术/逻辑 ----
@@ -105,7 +108,27 @@ INSTRUCTIONS = {
     "jirl":    ("JIRL", 0x4C000000),
     "b":       ("I26", 0x50000000),
     "bl":      ("I26", 0x54000000),
+    # ---- 系统/CSR 指令（规范 §1，新增 4 条）----
+    # 【集成阶段修正（2026-08-09）】原规范 §1 给 csrwr=0x03400000 / csrxchg=0x03800000，
+    # 其 [31:22] 分别与既有 andi(0x0340)/ori(0x0380) 完全重合，RTL 译码器与黄金模型
+    # 无法仅凭位段区分（RTL casez 按 andi/ori 优先会把 csrwr/csrxchg 遮蔽成逻辑立即数）。
+    # 为彻底消除别名、使工具链与 RTL 都能干净分离，现将三条 CSR 指令统一收拢到
+    # 0x03 家族的 [23:22]=00 子区间（0x0300_0000，与 andi/ori/xori 的 01/10/11 不冲突）：
+    #   csrrd  rd,   csr_num  -> 0x0300_0000 | csr<<10 | rd          (rj 字段恒 0)
+    #   csrwr  rd,   csr_num  -> 0x0300_0000 | csr<<10 | rd | (1<<5)  (rj 字段=1 作子操作码标记)
+    #   csrxchg rd, rj, csr_num-> 0x0300_0000 | csr<<10 | rj<<5 | rd  (rj>1 为真实掩码寄存器)
+    # 三者仅靠 rj 字段 [9:5] 区分：0=csrrd, 1=csrwr, 2..31=csrxchg（decoder.v 已同步）。
+    # csr_num 恒放 [23:10]（14 位，项目用到 12 位以内），rd 放 [4:0]。
+    # ertn 0x064A0000 与规范一致（[31:24]=0x06 家族，实测 0x06 族无冲突）。
+    "csrrd":   ("CSRRD", 0x03000000),
+    "csrwr":   ("CSRRD", 0x03000020),   # bit5=1 -> rj 字段=1
+    "csrxchg": ("CSRX", 0x03000000),
+    "ertn":    ("ERTN", 0x064A0000),
 }
+
+# CSR 指令在 decode 时还原 csr_num 的字段掩码：0x03 家族用 bit[22]/bit[23] 区分 csrrd/csrwr/csrxchg，
+# 它们就是 csr 字段的 bit12/bit13，已定义 CSR 编号恒 < 0x1000，故屏蔽掉这两位后再按位还原。
+CSR_NUM_MASK = 0xFFF
 
 # 用于反汇编/译码：按 (mask, [(match,name)]) 分组，掩码从最具体到最不具体。
 _MASK_GROUPS = [
@@ -115,6 +138,16 @@ _MASK_GROUPS = [
     (0xFC000000, ["2RI16", "JIRL", "I26"]),
 ]
 
+# 系统指令专用分组：
+#   csrrd/csrwr/csrxchg 统一在 0x0300_0000 家族（[31:24]=0x03, [23:22]=00），
+#   与 2RI12 的 andi(0x0340,01)/ori(0x0380,10)/xori(0x03C0,11) 的 [23:22] 不同，无位段别名，
+#   三者靠 rj 字段 [9:5] 区分（0=csrrd, 1=csrwr, 2..31=csrxchg），见 decode()。
+#   ertn   base 0x064A0000 → 0x06 家族（ER 体系），固定值，用全字掩码即可。
+_CSR_SPECIAL_GROUPS = [
+    (0xFFC00000, ["csrrd", "csrwr", "csrxchg"]),
+    (0xFFFFFFFF, ["ertn"]),
+]
+
 
 def _build_decode_table():
     table = []  # list of (mask, match, name, fmt)
@@ -122,10 +155,53 @@ def _build_decode_table():
         for name, (fmt, base) in INSTRUCTIONS.items():
             if fmt in fmts:
                 table.append((mask, base & mask, name, fmt))
+    for mask, names in _CSR_SPECIAL_GROUPS:
+        for name in names:
+            fmt, base = INSTRUCTIONS[name]
+            table.append((mask, base & mask, name, fmt))
     return table
 
 
 _DECODE_TABLE = _build_decode_table()
+
+# CSR 族统一基址（0x03 家族 [23:22]=00 子区间，见上面注释与 decode()）
+_CSR_BASE = 0x03000000
+_CSR_FAMILY_MASK = 0xFFC00000   # 锁 [31:22]，即 0x0300 家族
+
+
+# ----------------------------------------------------------------------------
+# CSR 名称表（规范 §1）：单一事实来源，汇编器/黄金模型共用。
+# 编号 14 位（本项目实际用 12 位以内）。
+# ----------------------------------------------------------------------------
+CSR_NAMES = {
+    "crmd":   0x0,
+    "prmd":   0x1,
+    "ecfg":   0x4,
+    "estat":  0x5,
+    "era":    0x6,
+    "eentry": 0xC,
+    "save0":  0x30,
+    "save1":  0x31,
+    "save2":  0x32,
+    "save3":  0x33,
+    "tcfg":   0x41,
+    "tval":   0x42,
+    "ticlr":  0x44,
+}
+
+# 逆查：编号 -> 名称
+_CSR_BY_NUM = {v: k for k, v in CSR_NAMES.items()}
+
+
+def csr_num(tok):
+    """把 csr 记号解析为 14 位无符号编号。支持名称（如 'tcfg'）或数字（十进制/十六进制）。"""
+    t = tok.strip().lower()
+    if t in CSR_NAMES:
+        return CSR_NAMES[t]
+    v = int(t, 0)        # 0x/0b/十进制均可
+    if 0 <= v <= 0x3FFF:
+        return v
+    raise ValueError("CSR 编号越界(14位): %s" % tok)
 
 
 # ----------------------------------------------------------------------------
@@ -198,14 +274,55 @@ def encode(name, fmt, base, fields):
         lo16 = imm26 & 0xFFFF
         hi10 = (imm26 >> 16) & 0x3FF
         return base | (lo16 << 10) | hi10
+    if fmt == "CSRRD":
+        # csrrd / csrwr: rd, csr_num。csr_num 取 [23:10]。
+        cn = fields["csr_num"] & 0x3FFF
+        # 低 10 位只允许 rd（rj 字段恒为 0）
+        return base | (cn << 10) | rd
+    if fmt == "CSRX":
+        cn = fields["csr_num"] & 0x3FFF
+        return base | (cn << 10) | (rj << 5) | rd
+    if fmt == "ERTN":
+        if fields:
+            raise ValueError("ertn 无操作数")
+        return base
     raise ValueError("未知格式 %s" % fmt)
 
 
 # ----------------------------------------------------------------------------
 # 译码：给定 32 位机器码，返回 (name, fmt, fields)；供黄金模型执行
 # ----------------------------------------------------------------------------
+_ER_FAMILY = 0x064A0000  # ertn 固定值（0x06 家族）
+
+
+def _decode_csr_family(word):
+    """统一译码 0x0300 家族的 csrrd/csrwr/csrxchg。
+
+    三者 [31:22]=0x0300（[31:24]=0x03, [23:22]=00），与 andi/ori/xori([23:22]=01/10/11)
+    无位段别名。细分靠 rj 字段 [9:5]：
+      * rj==0   -> csrrd   (rd, csr_num)
+      * rj==1   -> csrwr   (rd, csr_num)——bit5 为子操作码标记，非真实寄存器
+      * rj>=2   -> csrxchg (rd, rj, csr_num)——rj 为真实写掩码寄存器
+    编码（INSTRUCTIONS）已在集成阶段按此约定与 decoder.v 对齐。
+    """
+    cn = ((word >> 10) & 0x3FFF) & CSR_NUM_MASK
+    rj = (word >> 5) & 0x1F
+    rd = word & 0x1F
+    if rj == 0:
+        return "csrrd", "CSRRD", {"rd": rd, "csr_num": cn}
+    if rj == 1:
+        return "csrwr", "CSRRD", {"rd": rd, "csr_num": cn}
+    return "csrxchg", "CSRX", {"rd": rd, "rj": rj, "csr_num": cn}
+
+
 def decode(word):
     word &= 0xFFFFFFFF
+    # ER 家族（0x06）中的 ertn：固定值整字匹配
+    if (word & 0xFFFFFFFC) == _ER_FAMILY:
+        return "ertn", "ERTN", {}
+    # 0x03_0x 家族统一译码 csrrd/csrwr/csrxchg（[31:22]=0x0300，与 andi/ori 无别名）
+    if (word & _CSR_FAMILY_MASK) == _CSR_BASE:
+        return _decode_csr_family(word)
     for mask, match, name, fmt in _DECODE_TABLE:
         if (word & mask) == match:
             rd = word & 0x1F
@@ -231,6 +348,10 @@ def decode(word):
                 hi10 = word & 0x3FF
                 imm26 = (hi10 << 16) | lo16
                 f["offs"] = sign_extend(imm26, 26) << 2
+            elif fmt == "CSRRD":
+                f["csr_num"] = ((word >> 10) & 0x3FFF) & CSR_NUM_MASK
+            elif fmt == "CSRX":
+                f["csr_num"] = ((word >> 10) & 0x3FFF) & CSR_NUM_MASK
             return name, fmt, f
     return None, None, None
 
@@ -245,6 +366,11 @@ if __name__ == "__main__":
         ("beq", "2RI16", {"rj": 4, "rd": 5, "offs": -16}),
         ("b", "I26", {"offs": 0x1000}),
         ("slli.w", "2RI5", {"rd": 4, "rj": 5, "imm": 7}),
+        # ---- 新增 4 条系统/CSR 指令（规范 §1）----
+        ("csrrd", "CSRRD", {"rd": 4, "csr_num": CSR_NAMES["estat"]}),
+        ("csrwr", "CSRRD", {"rd": 5, "csr_num": CSR_NAMES["save0"]}),
+        ("csrxchg", "CSRX", {"rd": 6, "rj": 7, "csr_num": CSR_NAMES["tcfg"]}),
+        ("ertn", "ERTN", {}),
     ]
     for name, fmt, fields in samples:
         _, base = INSTRUCTIONS[name][0], INSTRUCTIONS[name][1]

@@ -51,6 +51,7 @@
 `define BR_GEU      4'd6
 `define BR_ALWAYS   4'd7    // b / bl (无条件, PC 相对)
 `define BR_JIRL     4'd8    // jirl (rj + offs, 间接)
+`define BR_ERTN     4'd9    // ertn (例外返回, EX 级跳 ERA, 恢复 CRMD)
 
 // ---- 访存类型编码 ----
 `define MEM_NONE    4'd0

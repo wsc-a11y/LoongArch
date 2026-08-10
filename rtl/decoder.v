@@ -49,6 +49,12 @@ module decoder (
     // 写回来源
     output reg [1:0]        wb_sel,
 
+    // ---- CSR 扩展 (中断/例外设计规范 §1/§5) ----
+    output reg [13:0]       csr_num,    // CSR 编号 (取自 [21:10], 高位 2 位为子操作, 恒 0)
+    output reg              csr_rd,     // csrrd: 读 CSR -> 写回 GPR
+    output reg              csr_wr,     // csrwr: rd 旧值 -> 写 CSR
+    output reg              csr_xchg,   // csrxchg: 按 rj 掩码交换 rd 与 CSR
+
     output reg              illegal
 );
     // 字段切分
@@ -86,6 +92,7 @@ module decoder (
         alu_src_a_pc=1'b0; alu_src_b_imm=1'b0; alu_op=`ALU_NOP;
         is_muldiv=1'b0; md_op=3'd0;
         mem_op=`MEM_NONE; br_op=`BR_NONE; wb_sel=`WB_ALU;
+        csr_num=14'd0; csr_rd=1'b0; csr_wr=1'b0; csr_xchg=1'b0;
         illegal=1'b0;
 
         casez (inst)
@@ -120,6 +127,33 @@ module decoder (
             32'b0000001101??????????????????????: begin set_2ri; imm=ze_i12; alu_op=`ALU_AND;  end // andi
             32'b0000001110??????????????????????: begin set_2ri; imm=ze_i12; alu_op=`ALU_OR;   end // ori
             32'b0000001111??????????????????????: begin set_2ri; imm=ze_i12; alu_op=`ALU_XOR;  end // xori
+            // ---------------- CSR 系统指令 (规范 §1/§5) ----------------
+            // 【集成修正】三条 CSR 指令统一收在 0x03_0x 家族 ([31:24]=0x03,[23:22]=00,
+            // [31:22]=0x0300)，与 andi/ori/xori([23:22]=01/10/11) 无位段别名，不再依赖
+            // casez 优先级。三者靠 rj 字段 [9:5] 区分: 0=csrrd, 1=csrwr, 2..31=csrxchg。
+            // 与 tools/isa_defs.py 的编码一致。
+            // csrrd rd, csr_num: rj=0, 无源寄存器, CSR 读值写回 GPR
+            32'b0000001100_????????????_00000_?????: begin
+                rd=f_rd; reg_we=1;
+                csr_num={2'b00, inst[21:10]}; csr_rd=1;
+                alu_src_b_imm=1; alu_op=`ALU_COPYB; wb_sel=`WB_ALU;
+            end
+            // csrwr rd, csr_num: rj=1(子操作码标记), ra2=f_rd(旧值->CSR 写源),
+            // imm=CSR 读值写回 GPR
+            32'b0000001100_????????????_00001_?????: begin
+                ra2=f_rd; re2=1; rd=f_rd; reg_we=1;
+                csr_num={2'b00, inst[21:10]}; csr_wr=1;
+                alu_src_b_imm=1; alu_op=`ALU_COPYB; wb_sel=`WB_ALU;
+            end
+            // csrxchg rd, rj, csr_num: rj>=2, ra1=f_rj(掩码), ra2=f_rd(数据);
+            // WB 组合算 CSR 写
+            32'b0000001100_????????????_?????_?????: begin
+                ra1=f_rj; re1=1; ra2=f_rd; re2=1; rd=f_rd; reg_we=1;
+                csr_num={2'b00, inst[21:10]}; csr_xchg=1;
+                alu_src_b_imm=1; alu_op=`ALU_COPYB; wb_sel=`WB_ALU;
+            end
+            // ertn: 例外返回, 无 GPR 写, EX 级判跳 ERA + 恢复 CRMD
+            32'b00000110010010100000000000000000: begin br_op=`BR_ERTN; end
             // ---------------- 访存 load ----------------
             32'b0010100000??????????????????????: begin set_2ri; imm=se_i12; alu_op=`ALU_ADD; mem_op=`MEM_LDB;  wb_sel=`WB_MEM; end // ld.b
             32'b0010100001??????????????????????: begin set_2ri; imm=se_i12; alu_op=`ALU_ADD; mem_op=`MEM_LDH;  wb_sel=`WB_MEM; end // ld.h

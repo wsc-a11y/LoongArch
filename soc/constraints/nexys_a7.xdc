@@ -2,7 +2,7 @@
 # nexys_a7.xdc —— Nexys A7-100T (Artix-7 XC7A100T-CSG324) 约束文件
 #
 # 顶层模块: soc_top
-#   端口: clk, btn_rst_n, sw[15:0], led[15:0], seg[7:0], an[7:0]
+#   端口: clk, btn_rst_n, btn_c, sw[15:0], led[15:0], seg[7:0], an[7:0]
 #
 # 引脚取自 Digilent 官方 Nexys-A7-100T-Master.xdc。
 # 数码管为共阳、段与位选均低有效, 与 seg7_scan 默认极性一致
@@ -18,6 +18,24 @@ create_clock -add -name sys_clk_pin -period 10.00 -waveform {0 5} [get_ports { c
 
 ## ---- 复位按钮 (使用 CPU RESET 按钮 C12, 低有效) ----
 set_property -dict { PACKAGE_PIN C12   IOSTANDARD LVCMOS33 } [get_ports { btn_rst_n }];
+
+## ---- 按键按钮 (Nexys A7-100T, 高有效压按, LVCMOS33) ----
+##   btn_c 为按键中断演示输入; 其余四个按钮预留供扩展（提升到 soc_top 端口即可用）。
+##   引脚依 Digilent 官方 Nexys-A7-100T-Master.xdc:
+##   btnC=N17, btnD=P18, btnL=P17, btnR=M17, btnU=M18（均为 LVCMOS33）。
+##   （注: 任务提示词给出的 “btnC=P17/btnL=P18/btnR=N17/btnU=M18” 是 Nexys 4 布局,
+##     Nexys A7-100T 的官方表格为 btnC=N17,btnD=P18,btnL=P17,btnR=M17,btnU=M18。）
+set_property -dict { PACKAGE_PIN N17   IOSTANDARD LVCMOS33 } [get_ports { btn_c }]; # btnC
+# 预留（如需使用, 请在 soc_top.v 增加对应 input, 并在本文件取消注释）:
+# set_property -dict { PACKAGE_PIN M18   IOSTANDARD LVCMOS33 } [get_ports { btn_u }]; # btnU
+# set_property -dict { PACKAGE_PIN P17   IOSTANDARD LVCMOS33 } [get_ports { btn_l }]; # btnL
+# set_property -dict { PACKAGE_PIN M17   IOSTANDARD LVCMOS33 } [get_ports { btn_r }]; # btnR
+# set_property -dict { PACKAGE_PIN P18   IOSTANDARD LVCMOS33 } [get_ports { btn_d }]; # btnD
+
+## ---- 去抖说明 ----
+##   btn_c 为物理按键, 不经硬件滤波; soc_top 内部以 20 位计数器 @100MHz
+##   （约 10ms 稳定窗口）做软件去抖, 再上升沿锁存 ext_intr,
+##   软件读 0xFFFF_F00C 后自动清锁存。clk 由 create_clock 约束（见下）。
 
 ## ---- 拨码开关 SW[15:0] ----
 set_property -dict { PACKAGE_PIN J15   IOSTANDARD LVCMOS33 } [get_ports { sw[0] }];
